@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Details - InterviewPro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>InterviewPro</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="schedule.html" class="nav-link">Schedule Interview</a>
+                </li>
+                <li class="nav-item">
+                    <a href="interviews.html" class="nav-link">View Interviews</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 70px; padding: 2rem 0;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h1>Interview Details</h1>
+                <p>View and manage interview information.</p>
+            </div>
+
+            <div id="interviewDetails">
+                <!-- Interview details will be loaded here dynamically -->
+            </div>
+
+            <!-- Edit Form (hidden by default) -->
+            <div id="editFormContainer" style="display: none;">
+                <div class="form-container">
+                    <h2 class="text-center mb-4">Edit Interview</h2>
+                    <form id="editForm">
+                        <div class="form-group">
+                            <label for="candidateName">Candidate Name *</label>
+                            <input 
+                                type="text" 
+                                id="candidateName" 
+                                name="candidateName" 
+                                class="form-control" 
+                                required
+                                placeholder="Enter candidate's full name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="position">Position *</label>
+                            <input 
+                                type="text" 
+                                id="position" 
+                                name="position" 
+                                class="form-control" 
+                                required
+                                placeholder="e.g., Software Engineer, Product Manager"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewDate">Interview Date *</label>
+                            <input 
+                                type="date" 
+                                id="interviewDate" 
+                                name="interviewDate" 
+                                class="form-control" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewTime">Interview Time *</label>
+                            <input 
+                                type="time" 
+                                id="interviewTime" 
+                                name="interviewTime" 
+                                class="form-control" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewType">Interview Type *</label>
+                            <select id="interviewType" name="interviewType" class="form-control" required>
+                                <option value="">Select interview type</option>
+                                <option value="Phone">Phone Interview</option>
+                                <option value="Video">Video Interview</option>
+                                <option value="In-Person">In-Person Interview</option>
+                                <option value="Panel">Panel Interview</option>
+                                <option value="Technical">Technical Interview</option>
+                                <option value="HR">HR Interview</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewerName">Interviewer Name *</label>
+                            <input 
+                                type="text" 
+                                id="interviewerName" 
+                                name="interviewerName" 
+                                class="form-control" 
+                                required
+                                placeholder="Enter interviewer's name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea 
+                                id="notes" 
+                                name="notes" 
+                                class="form-control" 
+                                rows="4"
+                                placeholder="Any additional information about the interview (optional)"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-primary btn-large">Update Interview</button>
+                            <button type="button" onclick="cancelEdit()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>InterviewPro</h3>
+                    <p>Making hiring simple and efficient for modern teams.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="schedule.html">Schedule Interview</a></li>
+                        <li><a href="interviews.html">View Interviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@interviewpro.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 InterviewPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Additional functionality for edit mode
+        function showEditForm() {
+            document.getElementById('interviewDetails').style.display = 'none';
+            document.getElementById('editFormContainer').style.display = 'block';
+        }
+
+        function cancelEdit() {
+            document.getElementById('editFormContainer').style.display = 'none';
+            document.getElementById('interviewDetails').style.display = 'block';
+        }
+
+        // Check if we're in edit mode
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('edit') === 'true') {
+                showEditForm();
+            }
+        });
+    </script>
+</body>
+</html>

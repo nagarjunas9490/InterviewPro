@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Interview Scheduler</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Interview Scheduler</h1>
+
+        <h2>Schedule an Interview</h2>
+        <form th:action="@{/interviews}" method="post">
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="candidate">Candidate:</label>
+            <select id="candidate" name="candidateId" required>
+                <option th:each="candidate : ${candidates}" 
+                        th:value="${candidate.id}" 
+                        th:text="${candidate.name}"></option>
+            </select>
+
+            <label for="interviewer">Interviewer:</label>
+            <select id="interviewer" name="interviewerId" required>
+                <option th:each="interviewer : ${interviewers}" 
+                        th:value="${interviewer.id}" 
+                        th:text="${interviewer.name}"></option>
+            </select>
+
+            <button type="submit">Schedule Interview</button>
+        </form>
+
+        <h2>Upcoming Interviews</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Candidate</th>
+                    <th>Interviewer</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="interview : ${interviews}">
+                    <td th:text="${interview.date}"></td>
+                    <td th:text="${interview.time}"></td>
+                    <td th:text="${interview.candidate.name}"></td>
+                    <td th:text="${interview.interviewer.name}"></td>
+                    <td>
+                        <a th:href="@{/interviews/{id}(id=${interview.id})}" class="edit">Edit</a>
+                        <a th:href="@{/interviews/{id}/delete(id=${interview.id})}" class="delete">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
